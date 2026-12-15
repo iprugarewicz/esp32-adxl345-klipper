@@ -1,5 +1,7 @@
 # ESP32-C6 ADXL345 accelerometer for Klipper
 
+**English** | [Polski](README.pl.md)
+
 A compact DIY USB accelerometer for input-shaper calibration, using an ESP32-C6 SuperMini and an ADXL345 breakout. It provides data to Klipper's existing resonance tester through a Python extension, without porting the whole Klipper MCU firmware to ESP32.
 
 **Status: experimental, hardware-tested prototype.** The USB acquisition path, stationary noise measurement, X-axis diagnostic resonance sweep, and full X/Y input-shaper calibration have been demonstrated on an Ender 3 Pro with a Sprite Pro extruder running Klipper v0.13.0-649-g4767a8ed. The full calibration used an enclosure attached with temporary tape; results have not yet been validated using rigid production mounts. The ESP32 firmware is not a native Klipper MCU; the host adapter estimates device-to-host time alignment rather than using Klipper's native clock synchronization. The mount design is intentionally not included until verified.
@@ -29,7 +31,9 @@ Tested with an ESP32-C6 SuperMini. GPIO numbers, not physical header indices:
 
 Use 3.3 V-compatible hardware. Board revisions differ; verify the actual pinout, power and USB connections before applying power. Do not short exposed PCB pads to the printer. GPIO8 and GPIO15 can have onboard LED or strapping functions depending on the C6 board. The onboard RGB LED may react to SPI clock traffic on GPIO8. On the tested board, GPIO9 (BOOT) gave unreliable SPI above 150 kHz, so it was replaced with GPIO8. After wiring, verify cold boot, firmware upload, and reliable SPI on your specific board.
 
-For a compact sandwich module, insulate the PCB faces and provide a rigid support for the sensor, electronics and USB strain relief. On bed-slinger printers use separate rigid mounting points for the toolhead (X) and bed (Y).
+The tested prototype is a compact **sandwich module**: the ESP32-C6 SuperMini and ADXL345 breakout are placed back-to-back and soldered together using short connections. The assembled module needs only one USB cable for power and data; no separate SPI cable runs to the printer host.
+
+Insulate the facing PCBs, support both boards rigidly inside the enclosure and provide USB cable strain relief. On bed-slinger printers use separate rigid mounting points for the toolhead (X) and bed (Y).
 
 ## 1. Flash the firmware
 
